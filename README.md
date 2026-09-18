@@ -66,7 +66,7 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 * système de connexion utilisateur.
 
 ## Shéma de la base de données
-![alt text](<Schéma de base.png>)
+![alt text](BDD.png)
 
 ## Auteur
 

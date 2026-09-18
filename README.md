@@ -2,11 +2,11 @@
 
 ## Présentation
 
-**Stage Log** est une application permettant à un étudiant de gérer et suivre son stage plus facilement.
+**StageLog** est une application permettant à un étudiant de gérer et suivre son stage plus facilement.
 
 L'objectif principal de l'application est de centraliser les informations importantes liées au stage, comme les dates, les horaires de travail et les événements réalisés au cours de chaque journée.
 
-Stage Log permet ainsi de conserver un véritable **journal de bord numérique** du stage.
+StageLog permet ainsi de conserver un véritable **journal de bord numérique** du stage.
 
 ## Fonctionnalités
 
@@ -37,13 +37,13 @@ Cela permet à l'étudiant de retrouver facilement ce qu'il a réalisé pendant 
 
 ## Objectif du projet
 
-Le projet **Stage Log** a pour objectif de proposer une solution simple permettant aux étudiants de mieux organiser et suivre leur période de stage.
+Le projet **StageLog** a pour objectif de proposer une solution simple permettant aux étudiants de mieux organiser et suivre leur période de stage.
 
 Au lieu de conserver les informations sur plusieurs documents ou feuilles différentes, l'application permet de tout regrouper au même endroit.
 
 ## Exemple
 
-Une journée enregistrée dans Stage Log pourrait contenir :
+Une journée enregistrée dans StageLog pourrait contenir :
 
 **Date :** 18/09/2026
 **Début :** 08h00

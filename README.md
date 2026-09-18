@@ -65,6 +65,9 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 * génération d'un récapitulatif du stage ;
 * système de connexion utilisateur.
 
+## Shéma de la base de données
+![alt text](<Schéma de base.png>)
+
 ## Auteur
 
 Projet réalisé dans le cadre de la formation **BTS SIO**.

@@ -66,7 +66,7 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 * système de connexion utilisateur.
 
 ## Shéma de la base de données
-![alt text](BDD.png)
+![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
 
 ## Auteur
 

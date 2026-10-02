@@ -65,6 +65,9 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 * génération d'un récapitulatif du stage ;
 * système de connexion utilisateur.
 
+## Diagramme UML
+![!\[alt text\](UML StageLog.png)](<UML StageLog.png>)
+
 ## Shéma de la base de données
 ![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
 

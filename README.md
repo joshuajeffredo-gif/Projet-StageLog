@@ -69,7 +69,7 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 ![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
 
 ## Carte mentale des fonctionnalités
-![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
+![!\[alt text\](Carte mentale des fonctionnalités (2).png)](<Carte mentale des fonctionnalités (2).png>)
 
 ## Auteur
 

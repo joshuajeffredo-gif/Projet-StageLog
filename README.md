@@ -68,6 +68,9 @@ Plusieurs fonctionnalités pourront être ajoutées par la suite :
 ## Shéma de la base de données
 ![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
 
+## Carte mentale des fonctionnalités
+![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
+
 ## Auteur
 
 Projet réalisé dans le cadre de la formation **BTS SIO**.

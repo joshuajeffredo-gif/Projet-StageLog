@@ -1,79 +1,77 @@
-# Projet-StageLog
+# CAHIER DES CHARGES & DOCUMENT DE VISION
+## Projet : StageLog
+**Formation :** BTS SIO (Option SLAM) — AP SLAM2 <br>
+**Groupe :** Groupe 3 <br>
+**Auteurs :** FOUGEROUX Emma-Gabrielle, JEFFREDO Joshua, AWAIYE Jad <br>
+**Date :** Octobre 2026  
 
-## Présentation
+---
 
-**StageLog** est une application permettant à un étudiant de gérer et suivre son stage plus facilement.
+## 1. Présentation générale du projet
 
-L'objectif principal de l'application est de centraliser les informations importantes liées au stage, comme les dates, les horaires de travail et les événements réalisés au cours de chaque journée.
+### Contexte
+Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficultés à noter méthodiquement leurs tâches au quotidien. Les informations sont dispersées (fichiers Word mal rangés, notes volantes, échanges oraux), ce qui provoque un fort niveau de stress au moment de préparer l'oral et le dossier d'examen. De leur côté, les professeurs manquent d'une visibilité continue sur l'adéquation des activités en entreprise avec le référentiel du BTS.
 
-StageLog permet ainsi de conserver un véritable **journal de bord numérique** du stage.
+### Solution proposée
+**StageLog** est une solution logicielle complète articulée autour de deux applications (légère et lourde) partageant une base de données commune. Elle centralise le suivi de stage, relie les travaux pratiques aux compétences du référentiel et automatise la production des bilans d'évaluation.
 
-## Fonctionnalités
+---
 
-L'application permet notamment de :
+## 2. Définitions des notions clés du projet
 
-* renseigner les **dates de début et de fin du stage** ;
-* enregistrer ses **horaires de travail** ;
-* consulter les journées effectuées ;
-* rédiger une entrée dans un **journal de bord quotidien** ;
-* noter les tâches réalisées pendant la journée ;
-* noter les événements importants rencontrés durant le stage ;
-* modifier ou supprimer les informations enregistrées ;
-* conserver un historique du déroulement du stage.
+* **Le journal de stage :** C'est le carnet de bord numérique dans lequel l'étudiant consigne l'ensemble de ses journées en entreprise. Il permet de garder une trace continue du travail réalisé, sert de base de contrôle pour le tuteur et les enseignants, et évite les oublis lors de la préparation des épreuves orales.
+* **Une mission :** C'est une tâche technique concrète réalisée par l'étudiant sur une journée de travail. Pour chaque mission, l'étudiant indique la date, le temps consacré, les outils ou technologies mobilisés (ex. Docker, C#, SQL), les difficultés rencontrées, les solutions appliquées et les compétences du BTS SLAM associées.
 
-## Journal de bord
+---
 
-Pour chaque journée de stage, l'utilisateur peut enregistrer différentes informations telles que :
+## 3. Identification des acteurs
 
-* la date ;
-* l'heure de début ;
-* l'heure de fin ;
-* les tâches réalisées ;
-* les événements importants ;
-* les difficultés rencontrées ;
-* les connaissances ou compétences acquises.
+* **Étudiant (Stagiaire) :** Saisit ses missions au jour le jour, coche les compétences BTS mobilisées, consulte son état d'avancement et génère ses synthèses de stage.
+* **Tuteur en entreprise :** Accède au journal du stagiaire pour vérifier le travail fourni et valider périodiquement les activités déclarées.
+* **Professeur :** Supervise à distance le déroulement des stages de la promotion et s'assure que les étudiants couvrent bien l'ensemble du référentiel pédagogique.
+* **Administrateur :** Gère les comptes utilisateurs (création, droits), configure les promotions et tient à jour le référentiel officiel des compétences.
 
-Cela permet à l'étudiant de retrouver facilement ce qu'il a réalisé pendant son stage, notamment lors de la rédaction de son **rapport de stage**.
+---
 
-## Objectif du projet
+## 4. Architecture et répartition fonctionnelle
 
-Le projet **StageLog** a pour objectif de proposer une solution simple permettant aux étudiants de mieux organiser et suivre leur période de stage.
+### Application Légère (Web — PHP / HTML / CSS / MariaDB)
+* **Cible :** Étudiants, Tuteurs, Professeurs.
+* **Justification :** L'étudiant et les encadrants doivent pouvoir se connecter depuis n'importe quel poste ou appareil sans installation préalable.
+* **Périmètre fonctionnel :**
+  * Authentification et gestion de profil.
+  * Saisie, modification et suppression des missions journalières.
+  * Association des compétences du référentiel aux missions.
+  * Consultation de l'historique et des jauges de progression des compétences.
+  * Consultation et validation des fiches par les tuteurs et enseignants.
 
-Au lieu de conserver les informations sur plusieurs documents ou feuilles différentes, l'application permet de tout regrouper au même endroit.
+### Application Lourde (Desktop — C# .NET / MariaDB)
+* **Cible :** Administrateurs et équipe pédagogique.
+* **Justification :** Sécurisation des accès administratifs sur poste fixe et prise en charge des traitements lourds (génération massive de documents).
+* **Périmètre fonctionnel :**
+  * Authentification sécurisée administrateur.
+  * Gestion des utilisateurs (étudiants, professeurs, tuteurs).
+  * Gestion des classes et des promotions d'examen.
+  * Paramétrage des blocs et compétences du référentiel officiel.
+  * Moteur d'export lourd : génération en masse des fiches PDF officielles pour les jurys et exports CSV/Excel pour l'administration.
 
-## Exemple
+---
 
-Une journée enregistrée dans StageLog pourrait contenir :
+## 5. Schémas de conception
 
-**Date :** 18/09/2026
-**Début :** 08h00
-**Fin :** 16h00
+### 5.1 Carte mentale des fonctionnalités
+![Carte mentale des fonctionnalités](Carte_mentale_des_fonctionnalites.png)
+* **Légende :**  
+  * **Bleu :** Fonctionnalités du Client Léger (Web)  
+  * **Rouge :** Fonctionnalités du Client Lourd (Desktop)  
+  * **Mixte :** Module Authentification commun aux deux environnements  
 
-**Journal de la journée :**
+### 5.2 Diagramme des cas d'utilisation (UML)
+![Diagramme des cas d'utilisation](UML_StageLog.png)
+* **Acteurs modélisés :** Étudiant, Tuteur, Professeur, Administrateur.  
+* **Règles appliquées :** Traits pleins simples sans flèche entre les acteurs et les cas d'utilisation ; flèches pointillées orientées pour les relations `<<include>>` (authentification, compétences).
 
-> Aujourd'hui, j'ai travaillé sur la modification d'une page du site de l'entreprise. J'ai également corrigé plusieurs problèmes d'affichage et participé à une réunion avec mon responsable de stage.
-
-## Évolutions possibles
-
-Plusieurs fonctionnalités pourront être ajoutées par la suite :
-
-* calcul automatique du nombre d'heures effectuées ;
-* affichage du nombre total d'heures de stage ;
-* système de calendrier ;
-* recherche dans le journal de bord ;
-* export du journal en PDF ;
-* génération d'un récapitulatif du stage ;
-* système de connexion utilisateur.
-
-## Diagramme UML
-![!\[alt text\](UML StageLog.png)](<UML StageLog.png>)
-
-## Shéma de la base de données
-![!\[alt text\](Schéma BDD V2.png)](<Schéma BDD V2.png>)
-
-## Carte mentale des fonctionnalités
-![!\[alt text\](Carte mentale des fonctionnalités (2).png)](<Carte mentale des fonctionnalités (2).png>)
-
-## Auteur
-
-Projet réalisé dans le cadre de la formation **BTS SIO**.
+### 5.3 Modélisation de la base de données (MCD / MLD)
+![BDD](Schema_de_baseV3.png)
+* **Note de conception :** Il n'y a pas d'entité `JOURNAL` distincte. L'entité `MISSION` représente chaque entrée du journal reliée au `STAGE` (relation `comporter 0,n - 1,1`).  
+* **Correction normalisation :** L'ancien champ texte `compétences` a été extrait de l'entité `MISSION` et remplacé par une entité `COMPETENCE` (`id_competence`, `code`, `libelle`) reliée par une table d'association `ASSOCIER_ENTREE_COMPETENCE` (relation `0,n - 0,n`).

@@ -7,12 +7,33 @@
 
 ---
 
+## Sommaire
+
+* [1. Présentation générale du projet](#1-présentation-générale-du-projet)
+  * [1.1 Contexte](#contexte)
+  * [1.2 Solution proposée](#solution-proposée)
+* [2. Définitions des notions clés du projet](#2-définitions-des-notions-clés-du-projet)
+* [3. Périmètre du projet et identification des acteurs](#3-périmètre-du-projet-et-identification-des-acteurs)
+  * [3.1 Les Acteurs](#les-acteurs)
+  * [3.2 Répartition fonctionnelle](#répartition-fonctionnelle)
+* [4. Contraintes du projet](#4-contraintes-du-projet)
+  * [4.1 Contraintes techniques](#contraintes-techniques)
+  * [4.2 Contraintes de sécurité et conformité](#contraintes-de-sécurité-et-conformité)
+* [5. Architecture technique](#5-architecture-technique)
+  * [5.1 Schéma d'architecture applicative](#schéma-darchitecture-applicative)
+* [6. Schémas de conception](#6-schémas-de-conception)
+  * [6.1 Carte mentale des fonctionnalités](#61-carte-mentale-des-fonctionnalités)
+  * [6.2 Diagramme des cas d'utilisation (UML)](#62-diagramme-des-cas-dutilisation-uml)
+  * [6.3 Modélisation de la base de données (MCD / MLD)](#63-modélisation-de-la-base-de-données-mcd--mld)
+
+---
+
 ## 1. Présentation générale du projet
 
-### Contexte
+### 1.1 Contexte
 Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficultés à noter méthodiquement leurs tâches au quotidien. Les informations sont dispersées (fichiers Word mal rangés, notes volantes, échanges oraux), ce qui provoque un fort niveau de stress au moment de préparer l'oral et le dossier d'examen. De leur côté, les professeurs manquent d'une visibilité continue sur l'adéquation des activités en entreprise avec le référentiel du BTS.
 
-### Solution proposée
+### 1.2 Solution proposée
 **StageLog** est une solution logicielle complète articulée autour de deux applications (légère et lourde) partageant une base de données commune. Elle centralise le suivi de stage, relie les travaux pratiques aux compétences du référentiel et automatise la production des bilans d'évaluation.
 
 ---
@@ -26,14 +47,14 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 
 ## 3. Périmètre du projet et identification des acteurs
 
-### Identification des acteurs
+### 3.1 Identification des acteurs
 
 * **Étudiant (Stagiaire) :** Saisit ses missions au jour le jour, coche les compétences BTS mobilisées, consulte son état d'avancement et génère ses synthèses de stage.
 * **Tuteur en entreprise :** Accède au journal du stagiaire pour vérifier le travail fourni et valider périodiquement les activités déclarées.
 * **Professeur :** Supervise à distance le déroulement des stages de la promotion et s'assure que les étudiants couvrent bien l'ensemble du référentiel pédagogique.
 * **Administrateur :** Gère les comptes utilisateurs (création, droits), configure les promotions et tient à jour le référentiel officiel des compétences.
 
-### Répartition fonctionnelle
+### 3.2 Répartition fonctionnelle
 
 ### Application Légère (Web — PHP / HTML / CSS / MariaDB)
 * **Cible :** Étudiants, Tuteurs, Professeurs.
@@ -54,6 +75,22 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
   * Gestion des classes et des promotions d'examen.
   * Paramétrage des blocs et compétences du référentiel officiel.
   * Moteur d'export lourd : génération en masse des fiches PDF officielles pour les jurys et exports CSV/Excel pour l'administration.
+
+---
+
+## 4. Contraintes du projet
+
+### 4.1 Contraintes techniques
+* **Base de données unique :** MySQL hébergée de façon centralisée, exploitée à la fois par l'application web et l'application desktop.
+* **Technologies imposées :**
+  * Client Léger : PHP avec architecture MVC, front-end HTML5/CSS3 responsive, accès BDD via PDO sécurisé.
+  * Client Lourd : C# (.NET) avec Windows Presentation Foundation (WPF) ou Windows Forms.
+* **Environnement et versioning :** Dépôt Git hébergé sur GitHub avec gestion des branches (`main`, `dev`, branches de fonctionnalités).
+
+### 4.2 Contraintes de sécurité et conformité
+* **Authentification et contrôle d'accès (RBAC) :** Cloisonnement strict des accès selon les 4 rôles (un étudiant ne peut voir ni modifier le journal d'un autre élève ; les fonctions d'administration sont inaccessibles aux profils non autorisés).
+* **Protection des données sensibles :** Hachage systématique des mots de passe en base de données (`password_hash` en PHP / BCrypt). Requêtes préparées obligatoires pour prévenir les injections SQL.
+* **Conformité réglementaire :** Alignement strict des intitulés de compétences sur le référentiel officiel du BTS SIO SLAM.
 
 ---
 

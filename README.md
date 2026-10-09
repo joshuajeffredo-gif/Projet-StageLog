@@ -97,6 +97,7 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 ## <a id="architecture-technique"></a>5. Architecture technique
 
 ### <a id="schema-architecture"></a>5.1 Schéma d'architecture applicative
+![Schéma architecture](Carte_mentale_des_fonctionnalites.png)
 
 ---
 

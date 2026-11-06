@@ -40,8 +40,17 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 
 ## <a id="notions-cles"></a>2. Définitions des notions clés du projet
 
-- **Le journal de stage :** C'est le carnet de bord numérique dans lequel l'étudiant consigne l'ensemble de ses journées en entreprise. Il permet de garder une trace continue du travail réalisé, sert de base de contrôle pour le tuteur et les enseignants, et évite les oublis lors de la préparation des épreuves orales.
-- **Une mission :** C'est une tâche technique concrète réalisée par l'étudiant sur une journée de travail. Pour chaque mission, l'étudiant indique la date, le temps consacré, les outils ou technologies mobilisés (ex. Docker, C#, SQL), les difficultés rencontrées, les solutions appliquées et les compétences du BTS SLAM associées.
+- **Le journal de stage :** Carnet de bord numérique dans lequel l'étudiant consigne l'ensemble de ses journées en entreprise. Il permet de garder une trace continue du travail réalisé, sert de base de contrôle pour le tuteur et les enseignants, et évite les oublis lors de la préparation des épreuves orales.
+- **Une mission :** Tâche technique concrète réalisée par l'étudiant sur une journée de travail. Pour chaque mission, l'étudiant indique la date, le temps consacré, les outils ou technologies mobilisés (ex. Docker, C#, SQL), les difficultés rencontrées, les solutions appliquées et les compétences du BTS SLAM associées.
+- Le stage
+- L'étudiant (ou stagiaire)
+- L'entreprise
+- Le tuteur (en entreprise)
+- Le professeur (ou tuteur pédagogique)
+- La promotion / classe
+- La compétence
+- Le bloc de compétences
+- La validation
 
 ---
 

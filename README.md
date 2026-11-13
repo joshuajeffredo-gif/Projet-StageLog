@@ -41,16 +41,16 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 ## <a id="notions-cles"></a>2. Définitions des notions clés du projet
 
 - **Le journal de stage :** Carnet de bord numérique dans lequel l'étudiant consigne l'ensemble de ses journées en entreprise. Il permet de garder une trace continue du travail réalisé, sert de base de contrôle pour le tuteur et les enseignants, et évite les oublis lors de la préparation des épreuves orales.
-- **Une mission :** Tâche technique concrète réalisée par l'étudiant sur une journée de travail. Pour chaque mission, l'étudiant indique la date, le temps consacré, les outils ou technologies mobilisés (ex. Docker, C#, SQL), les difficultés rencontrées, les solutions appliquées et les compétences du BTS SLAM associées.
-- Le stage
-- L'étudiant (ou stagiaire)
-- L'entreprise
-- Le tuteur (en entreprise)
-- Le professeur (ou tuteur pédagogique)
-- La promotion / classe
-- La compétence
-- Le bloc de compétences
-- La validation
+- **Une mission :** Tâche technique concrète réalisée par l'étudiant sur une journée de travail. Pour chaque mission, l'étudiant indique la date, le temps consacré, les outils ou technologies mobilisés (ex. Docker, C#, SQL), les difficultés rencontrées, les solutions appliquées et les compétences.
+- **Le stage :** Période officielle de formation en milieu professionnel rattachée à un étudiant, encadrée par un tuteur en entreprise et suivie par un professeur référent. Il regroupe l'ensemble des missions effectuées sur la période.
+- **L'étudiant (ou stagiaire) :** Utilisateur principal de l'application légère. Il appartient à une promotion, réalise un ou plusieurs stages et saisit ses missions quotidiennes en y associant les compétences travaillées.
+- **L'entreprise :** Structure d'accueil (société, administration, association) dans laquelle l'étudiant effectue son stage et où exerce son tuteur.
+- **Le tuteur (en entreprise) :** Professionnel chargé d'encadrer le stagiaire au sein de l'entreprise. Il consulte le journal de bord de son stagiaire et valide la conformité des missions déclarées.
+- **Le professeur (ou tuteur pédagogique) :** Enseignant référent qui suit l'évolution des stages de sa promotion. Il vérifie l'avancement des missions et s'assure que l'étudiant couvre bien les compétences du référentiel.
+- **La promotion / classe :** Regroupement administratif d'étudiants appartenant à une même année scolaire et une même section.
+- **La compétence :** Savoir-faire professionnel. Chaque compétence possède un code et un intitulé, et peut être associée à une ou plusieurs missions réalisées par l'étudiant.
+- **Le bloc de compétences :** Regroupement thématique officiel de plusieurs compétences du référentiel (ex. *Bloc 1 : Support et mise à disposition de services informatiques*, *Bloc 2 : Conception et développement d'applications*).
+- **La validation :** Action par laquelle le tuteur en entreprise (et/ou le professeur) certifie qu'une mission saisie par l'étudiant a bien été réalisée et correspond à la réalité du travail effectué.
 
 ---
 

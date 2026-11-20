@@ -3,7 +3,7 @@
 **Formation :** BTS SIO (Option SLAM) — AP SLAM2 <br>
 **Groupe :** Groupe 3 <br>
 **Auteurs :** FOUGEROUX Emma-Gabrielle, JEFFREDO Joshua, AWAIYE Jad <br>
-**Date :** Octobre 2026  
+**Date :** Novembre 2026  
 
 ---
 
@@ -21,10 +21,12 @@
   - [4.2 Contraintes de sécurité et conformité](#contraintes-securite)
 - [5. Architecture technique](#architecture-technique)
   - [5.1 Schéma d'architecture applicative](#schema-architecture)
-- [6. Schémas de conception](#schemas-conception)
+  - [5.2 Infrastructure et environnements (VM)](#infrastructure-vm)
+- [6. Schémas de conception et implémentation BDD](#schemas-conception)
   - [6.1 Carte mentale des fonctionnalités](#carte-mentale)
   - [6.2 Diagramme des cas d'utilisation (UML)](#diagramme-uml)
   - [6.3 Modélisation de la base de données (MCD / MLD)](#schema-bdd)
+  - [6.4 Implémentation physique de la base de données](#implementation-bdd)
 
 ---
 
@@ -90,11 +92,13 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 ## <a id="contraintes"></a>4. Contraintes du projet
 
 ### <a id="contraintes-techniques"></a>4.1 Contraintes techniques
-- **Base de données unique :** MySQL hébergée de façon centralisée, exploitée à la fois par l'application web et l'application desktop.
+- **Base de données unique :** MySQL / MariaDB hébergée de façon centralisée, exploitée à la fois par l'application web et l'application desktop.
 - **Technologies imposées :**
   - Client Léger : PHP avec architecture MVC, front-end HTML5/CSS3 responsive, accès BDD via PDO sécurisé.
   - Client Lourd : C# (.NET) avec Windows Presentation Foundation (WPF) ou Windows Forms.
-- **Environnement et versioning :** Dépôt Git hébergé sur GitHub avec gestion des branches (`main`, `dev`, branches de fonctionnalités).
+- **Environnement et versioning :**
+  - Dépôt Git hébergé sur GitHub avec gestion des branches (`main`, `dev`, branches de fonctionnalités).
+  - Séparation stricte des environnements de développement et de production via deux machines virtuelles dédiées.
 
 ### <a id="contraintes-securite"></a>4.2 Contraintes de sécurité et conformité
 - **Authentification et contrôle d'accès (RBAC) :** Cloisonnement strict des accès selon les 4 rôles (un étudiant ne peut voir ni modifier le journal d'un autre élève ; les fonctions d'administration sont inaccessibles aux profils non autorisés).
@@ -106,25 +110,41 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 ## <a id="architecture-technique"></a>5. Architecture technique
 
 ### <a id="schema-architecture"></a>5.1 Schéma d'architecture applicative
-![Schéma architecture](Schémas_Archi.png)
+![Schéma architecture](/assets%20markdown/Schémas_Archi.png)
+
+### <a id="infrastructure-vm"></a>5.2 Infrastructure et environnements (VM)
+L'hébergement du projet repose sur deux machines virtuelles distinctes permettant d'isoler les phases de test de l'environnement final :
+
+| Environnement | Adresse IP | Rôle et services déployés |
+| :--- | :--- | :--- |
+| **Développement (Dev)** | `172.16.XXX.254` | Environnement de test et d'intégration continue. Héberge actuellement le serveur de base de données (`stagelog_db`) utilisé par l'équipe pour le développement des clients léger et lourd. |
+| **Production (Prod)** | `172.16.XXX.254` | Environnement cible destiné à accueillir la version finale et stable de l'application ainsi que la base de données de production. |
 
 ---
 
-## <a id="schemas-conception"></a>6. Schémas de conception
+## <a id="schemas-conception"></a>6. Schémas de conception et implémentation BDD
 
 ### <a id="carte-mentale"></a>6.1 Carte mentale des fonctionnalités
-![Carte mentale des fonctionnalités](Carte_mentale_des_fonctionnalites.png)
-* **Légende :**  
-  * **Bleu :** Fonctionnalités du Client Léger (Web)  
-  * **Rouge :** Fonctionnalités du Client Lourd (Desktop)  
-  * **Mixte :** Module Authentification commun aux deux environnements  
+![Carte mentale des fonctionnalités](/assets%20markdown/Carte_mentale_des_fonctionnalites.png)
+- **Légende :**  
+  - **Bleu :** Fonctionnalités du Client Léger (Web)  
+  - **Rouge :** Fonctionnalités du Client Lourd (Desktop)  
+  - **Mixte :** Module Authentification commun aux deux environnements  
 
 ### <a id="diagramme-uml"></a>6.2 Diagramme des cas d'utilisation (UML)
-![Diagramme des cas d'utilisation](UML_StageLog.png)
-* **Acteurs modélisés :** Étudiant, Tuteur, Professeur, Administrateur.  
-* **Règles appliquées :** Traits pleins simples sans flèche entre les acteurs et les cas d'utilisation ; flèches pointillées orientées pour les relations `<<include>>` (authentification, compétences).
+![Diagramme des cas d'utilisation](/assets%20markdown/UML_StageLog.png)
+- **Acteurs modélisés :** Étudiant, Tuteur, Professeur, Administrateur.  
+- **Règles appliquées :** Traits pleins simples sans flèche entre les acteurs et les cas d'utilisation ; flèches pointillées orientées pour les relations `<<include>>` (authentification, compétences).
 
 ### <a id="schema-bdd"></a>6.3 Modélisation de la base de données (MCD / MLD)
-![BDD](Schema_de_baseV3.png)
-* **Note de conception :** Il n'y a pas d'entité `JOURNAL` distincte. L'entité `MISSION` représente chaque entrée du journal reliée au `STAGE` (relation `comporter 0,n - 1,1`).  
-* **Correction normalisation :** L'ancien champ texte `compétences` a été extrait de l'entité `MISSION` et remplacé par une entité `COMPETENCE` (`id_competence`, `code`, `libelle`) reliée par une table d'association `ASSOCIER_ENTREE_COMPETENCE` (relation `0,n - 0,n`).
+![BDD](/assets%20markdown/Schema_de_baseV3.png)
+- **Note de conception :** Il n'y a pas d'entité `JOURNAL` distincte. L'entité `MISSION` représente chaque entrée du journal reliée au `STAGE` (relation `comporter 0,n - 1,1`).  
+- **Correction normalisation :** L'ancien champ texte `compétences` a été extrait de l'entité `MISSION` et remplacé par une entité `COMPETENCE` (`id_competence`, `code`, `libelle`) reliée par une table d'association (relation `0,n - 0,n`).
+
+### <a id="implementation-bdd"></a>6.4 Implémentation physique de la base de données
+La base de données **`stagelog_db`** a été déployée et peuplée sur la VM de développement (`InnoDB`, interclassement `utf8mb4_unicode_ci`). Elle est administrée via **phpMyAdmin** et regroupe **8 tables** totalisant **917 enregistrements** de test :
+
+![Implémentation BDD phpMyAdmin](/assets%20markdown/BDD.png)
+
+- **Tables principales (entités) :** `utilisateur` (103 lignes), `entreprise` (102 lignes), `stage` (101 lignes), `mission` (102 lignes), `competence` (104 lignes) et `technologie` (104 lignes).
+- **Tables d'association (relations N:N) :** `mobiliser` (154 lignes — liaison entre les missions et les compétences) et `utiliser` (147 lignes — liaison entre les missions et les technologies).

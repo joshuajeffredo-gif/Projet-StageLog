@@ -110,7 +110,7 @@ Pendant les stages de BTS SIO, les étudiants rencontrent souvent des difficult�
 ## <a id="architecture-technique"></a>5. Architecture technique
 
 ### <a id="schema-architecture"></a>5.1 Schéma d'architecture applicative
-![Schéma architecture](/assets%20markdown/Schémas_Archi.png)
+![Schéma architecture](/assets%20markdown/Schémas_ArchiV2.png)
 
 ### <a id="infrastructure-vm"></a>5.2 Infrastructure et environnements (VM)
 L'hébergement du projet repose sur deux machines virtuelles distinctes permettant d'isoler les phases de test de l'environnement final :

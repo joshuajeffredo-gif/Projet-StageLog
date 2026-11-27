@@ -11,7 +11,7 @@
         th { background: #1e293b; color: white; }
         .badge-ok { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
         .badge-wait { background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
-        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; display: inline-block; }
         .btn-primary { background: #2563eb; color: white; }
         .btn-valid { background: #16a34a; color: white; }
         .btn-cancel { background: #dc2626; color: white; }
@@ -80,6 +80,16 @@
                                     <button type="submit" class="btn btn-cancel">Annuler</button>
                                 <?php endif; ?>
                             </form>
+                        <?php endif; ?>
+
+                        <?php if ($_SESSION['user']['role'] === 'etudiant' && (int)$m['valide_par_tuteur'] === 0): ?>
+                            <div style="margin-top: 8px;">
+                                <a href="index.php?action=mission_edit&id=<?= (int)$m['id_mission'] ?>" class="btn btn-primary" style="font-size:0.85rem;">Modifier</a>
+                                <form method="POST" action="index.php?action=mission_delete" style="display:inline;" onsubmit="return confirm('Supprimer cette mission ?');">
+                                    <input type="hidden" name="id_mission" value="<?= (int)$m['id_mission'] ?>">
+                                    <button type="submit" class="btn btn-cancel" style="font-size:0.85rem;">Supprimer</button>
+                                </form>
+                            </div>
                         <?php endif; ?>
                     </td>
                 </tr>

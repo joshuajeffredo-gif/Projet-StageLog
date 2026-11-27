@@ -111,3 +111,112 @@ function toggleValidationMission(PDO $pdo, int $idMission, int $valide): bool {
         ':id_mission' => $idMission
     ]);
 }
+
+/**
+ * Récupère une mission précise d'un stage (uniquement si non validée)
+ */
+function getMissionByIdForEdit(PDO $pdo, int $idMission, int $idStage): ?array {
+    $sql = "SELECT * FROM mission 
+            WHERE id_mission = :id_mission AND id_stage = :id_stage AND valide_par_tuteur = 0";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':id_mission' => $idMission,
+        ':id_stage'   => $idStage
+    ]);
+    $mission = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$mission) {
+        return null;
+    }
+
+    // Récupérer les IDs des compétences déjà associées
+    $stmtComp = $pdo->prepare("SELECT id_competence FROM mobiliser WHERE id_mission = :id_mission");
+    $stmtComp->execute([':id_mission' => $idMission]);
+    $mission['competences_ids'] = $stmtComp->fetchAll(PDO::FETCH_COLUMN);
+
+    // Récupérer les IDs des technologies déjà associées
+    $stmtTech = $pdo->prepare("SELECT id_technologie FROM utiliser WHERE id_mission = :id_mission");
+    $stmtTech->execute([':id_mission' => $idMission]);
+    $mission['technologies_ids'] = $stmtTech->fetchAll(PDO::FETCH_COLUMN);
+
+    return $mission;
+}
+
+/**
+ * TRAITEMENT 3a : Modifier une mission non validée et synchroniser mobiliser & utiliser
+ */
+function updateMission(PDO $pdo, int $idMission, int $idStage, array $data, array $competenceIds, array $technologieIds): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $sql = "UPDATE mission 
+                SET titre = :titre, date_debut = :date_debut, date_fin = :date_fin, 
+                    date_modification = NOW(), duree_minutes = :duree_minutes, 
+                    technologies = :technologies, difficultes = :difficultes, solutions = :solutions
+                WHERE id_mission = :id_mission AND id_stage = :id_stage AND valide_par_tuteur = 0";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':titre'         => $data['titre'],
+            ':date_debut'    => $data['date_debut'],
+            ':date_fin'      => $data['date_fin'],
+            ':duree_minutes' => $data['duree_minutes'],
+            ':technologies'  => $data['technologies'],
+            ':difficultes'   => $data['difficultes'],
+            ':solutions'     => $data['solutions'],
+            ':id_mission'    => $idMission,
+            ':id_stage'      => $idStage
+        ]);
+
+        // Réinitialisation des liaisons N,N avant réinsertion
+        $pdo->prepare("DELETE FROM mobiliser WHERE id_mission = :id_mission")->execute([':id_mission' => $idMission]);
+        $pdo->prepare("DELETE FROM utiliser WHERE id_mission = :id_mission")->execute([':id_mission' => $idMission]);
+
+        if (!empty($competenceIds)) {
+            $stmtComp = $pdo->prepare("INSERT INTO mobiliser (id_mission, id_competence) VALUES (:id_mission, :id_competence)");
+            foreach ($competenceIds as $idComp) {
+                $stmtComp->execute([':id_mission' => $idMission, ':id_competence' => (int) $idComp]);
+            }
+        }
+
+        if (!empty($technologieIds)) {
+            $stmtTech = $pdo->prepare("INSERT INTO utiliser (id_mission, id_technologie) VALUES (:id_mission, :id_technologie)");
+            foreach ($technologieIds as $idTech) {
+                $stmtTech->execute([':id_mission' => $idMission, ':id_technologie' => (int) $idTech]);
+            }
+        }
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        return false;
+    }
+}
+
+/**
+ * TRAITEMENT 3b : Supprimer une mission non validée
+ */
+function deleteMission(PDO $pdo, int $idMission, int $idStage): bool {
+    try {
+        $pdo->beginTransaction();
+
+        // Vérifier que la mission appartient bien au stage et n'est pas validée
+        $check = $pdo->prepare("SELECT id_mission FROM mission WHERE id_mission = :id_mission AND id_stage = :id_stage AND valide_par_tuteur = 0");
+        $check->execute([':id_mission' => $idMission, ':id_stage' => $idStage]);
+        if (!$check->fetch()) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        // Supprimer les liaisons N,N puis la mission
+        $pdo->prepare("DELETE FROM mobiliser WHERE id_mission = :id_mission")->execute([':id_mission' => $idMission]);
+        $pdo->prepare("DELETE FROM utiliser WHERE id_mission = :id_mission")->execute([':id_mission' => $idMission]);
+        $pdo->prepare("DELETE FROM mission WHERE id_mission = :id_mission")->execute([':id_mission' => $idMission]);
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        return false;
+    }
+}

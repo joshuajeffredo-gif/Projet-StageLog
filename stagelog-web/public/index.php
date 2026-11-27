@@ -31,6 +31,14 @@ switch ($action) {
     case 'logout':
         handleLogout();
         break;
+    
+        case 'mission_edit':
+        handleEditMission($pdo);
+        break;
+
+    case 'mission_delete':
+        handleDeleteMission($pdo);
+        break;
 
     default:
         header('Location: index.php?action=login');

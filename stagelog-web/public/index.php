@@ -1,46 +1,61 @@
 <?php
+// Démarre ou reprend la session utilisateur afin d'accéder à $_SESSION
 session_start();
 
+// Charge la configuration de la base de données (initialise la connexion $pdo)
 require_once __DIR__ . '/../config/Database.php';
+
+// Charge les contrôleurs gérant l'authentification et les missions
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/MissionController.php';
 
+// Récupère l'action demandée dans l'URL (?action=...), ou 'login' par défaut
 $action = $_GET['action'] ?? 'login';
 
+// Oriente la requête vers la fonction du contrôleur correspondante
 switch ($action) {
     case 'login':
+        // Si l'utilisateur est déjà connecté, le redirige directement vers ses missions
         if (!empty($_SESSION['user'])) {
             header('Location: index.php?action=missions');
             exit;
         }
+        // Sinon, affiche ou traite le formulaire de connexion
         handleLogin($pdo);
         break;
 
     case 'missions':
+        // Affiche la liste des missions
         handleListMissions($pdo);
         break;
 
     case 'mission_create':
+        // Gère la création d'une nouvelle mission
         handleCreateMission($pdo);
         break;
 
     case 'mission_validate':
+        // Gère la validation d'une mission
         handleValidateMission($pdo);
         break;
 
-    case 'logout':
-        handleLogout();
-        break;
-    
-        case 'mission_edit':
+    case 'mission_edit':
+        // Gère la modification d'une mission existante
         handleEditMission($pdo);
         break;
 
     case 'mission_delete':
+        // Gère la suppression d'une mission
         handleDeleteMission($pdo);
         break;
 
+    case 'logout':
+        // Déconnecte l'utilisateur et détruit la session
+        handleLogout();
+        break;
+
     default:
+        // Redirige vers la page de connexion si l'action demandée est inconnue
         header('Location: index.php?action=login');
         exit;
 }

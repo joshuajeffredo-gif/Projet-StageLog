@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StageLog - Tableau de bord</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <!-- Barre de navigation -->
+        <header>
+            <div class="logo">
+                <h2>StageLog</h2>
+                <p>Journal de bord de stage</p>
+            </div>
+
+            <button class="mission" onclick="window.location.href = 'detail_mission.html'">
+                Missions à valider (5)
+            </button>
+
+            <button class="profil" title="Profil Tuteur">
+                TU
+            </button>
+        </header>
+
+        <div class="container">
+
+            <!-- Menu latéral -->
+            <aside class="sidebar">
+                <nav>
+                    <a href="index_tuteur-prof.html" class="active">Tableau de bord</a>
+                    <a href="mes_stagiaires.html">Mes stagiaires</a>
+                    <a href="competences_tuteur.html">Compétences</a>
+                    <a href="detail_mission.html">Missions à valider</a>
+                    <a href="#">Paramètres</a>
+                </nav>
+            </aside>
+
+            <!-- Contenu principal -->
+            <main>
+
+                <h1>Bienvenue sur votre tableau de bord</h1>
+
+                <!-- Statistiques -->
+                <section class="statistiques">
+
+                    <div class="card">
+                        <h3>Stagiaires suivis</h3>
+                        <span class="nombre">3</span>
+                        <p>en cours de stage</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Missions à valider</h3>
+                        <span class="nombre">5</span>
+                        <p>sur 18 enregistrées</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Missions validées</h3>
+                        <span class="nombre">13</span>
+                        <p>ce mois-ci</p>
+                    </div>
+
+                </section>
+
+                <!-- Activités récentes -->
+                <section class="activites">
+
+                    <div class="tableau">
+                        <h2>Activité récente</h2>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Stagiaire</th>
+                                    <th>Mission</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Emma Leroy</td>
+                                    <td>Développement d'un tableau de bord</td>
+                                    <td>06/05/2026</td>
+                                    <td>
+                                        <span class="statut revision">● En attente</span>
+                                    </td>
+                                    <td>
+                                        <a href="detail_mission.html">Consulter</a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Lucas Martin</td>
+                                    <td>Configuration serveur Apache et clés SSH</td>
+                                    <td>05/05/2026</td>
+                                    <td>
+                                        <span class="statut valide">● Validée</span>
+                                    </td>
+                                    <td>
+                                        <a href="detail_mission.html">Consulter</a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Emma Leroy</td>
+                                    <td>Création de requêtes SQL préparées</td>
+                                    <td>04/05/2026</td>
+                                    <td>
+                                        <span class="statut valide">● Validée</span>
+                                    </td>
+                                    <td>
+                                        <a href="detail_mission.html">Consulter</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </body>
+</html>

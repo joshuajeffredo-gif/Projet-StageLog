@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StageLog - Tableau de bord</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <!-- Barre de navigation -->
+        <header>
+            <div class="logo">
+                <h2>StageLog</h2>
+                <p>Journal de bord de stage</p>
+            </div>
+
+            <button class="mission" onclick="window.location.href = 'detail_mission.html'">
+                Missions à valider (5)
+            </button>
+
+            <button class="profil" title="Profil Tuteur">
+                TU
+            </button>
+        </header>
+
+        <div class="container">
+
+            <!-- Menu latéral -->
+            <aside class="sidebar">
+                <nav>
+                    <a href="index_tuteur-prof.html" class="active">Tableau de bord</a>
+                    <a href="mes_stagiaires.html">Mes stagiaires</a>
+                    <a href="competences_tuteur.html">Compétences</a>
+                    <a href="detail_mission.html">Missions à valider</a>
+                    <a href="#">Paramètres</a>
+                </nav>
+            </aside>
+
+            <!-- Contenu principal -->
+            <main>
+
+                <h1>Suivi des stagiaires et des compétences</h1>
+
+                <!-- Tableau récapitulatif des stagiaires encadrés -->
+                <div class="tableau" style="margin-bottom: 30px;">
+                    <h2>Stagiaires suivis</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stagiaire</th>
+                                <th>Entreprise d'accueil</th>
+                                <th>Période de stage</th>
+                                <th>Missions validées</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Emma Leroy</td>
+                                <td>TechSolutions SAS</td>
+                                <td>04/05/2026 au 26/06/2026</td>
+                                <td><span class="statut valide">8 / 10 validées</span></td>
+                                <td><a href="detail_mission.html">Voir le journal</a></td>
+                            </tr>
+
+                            <tr>
+                                <td>Lucas Martin</td>
+                                <td>WebAgency 17</td>
+                                <td>04/05/2026 au 26/06/2026</td>
+                                <td><span class="statut revision">5 / 8 validées</span></td>
+                                <td><a href="detail_mission.html">Voir le journal</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Aperçu des compétences BTS mobilisées par Emma Leroy -->
+                <div class="tableau">
+                    <h2>Compétences BTS mobilisées — Emma Leroy</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Compétence du référentiel</th>
+                                <th>Missions associées</th>
+                                <th>État</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>B1.1 - Gérer le patrimoine informatique</td>
+                                <td>4 missions</td>
+                                <td><span class="statut valide">● Couverte</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>B2.1 - Concevoir et développer une solution applicative</td>
+                                <td>4 missions</td>
+                                <td><span class="statut valide">● Couverte</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>B1.4 - Travailler en mode projet</td>
+                                <td>0 mission</td>
+                                <td><span class="statut revision">● Non abordée</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+
+        </div>
+
+    </body>
+</html>

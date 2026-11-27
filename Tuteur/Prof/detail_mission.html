@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StageLog - Détail de la mission</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <!-- Barre de navigation identique -->
+        <header>
+            <div class="logo">
+                <h2>StageLog</h2>
+                <p>Journal de bord de stage</p>
+            </div>
+
+            <button class="mission" onclick="window.location.href = 'index_tuteur-prof.html'">
+                ← Retour au tableau de bord
+            </button>
+
+            <button class="profil" title="Profil Tuteur">TU</button>
+        </header>
+
+        <div class="container">
+
+            <!-- Menu latéral identique -->
+            <aside class="sidebar">
+                <nav>
+                    <a href="index_tuteur-prof.html">Tableau de bord</a>
+                    <a href="mes_stagiaires.html">Mes stagiaires</a>
+                    <a href="#">Compétences</a>
+                    <a href="detail_mission.html" class="active">Missions à valider</a>
+                    <a href="#">Paramètres</a>
+                </nav>
+            </aside>
+
+            <!-- Contenu principal -->
+            <main>
+
+                <h1>Détail de la mission — Emma Leroy</h1>
+
+                <!-- Fiche de la mission (reprend les colonnes exactes de la table MISSION) -->
+                <div class="card" style="margin-bottom: 25px;">
+                    <h3>Développement d'un tableau de bord</h3>
+                    <p><strong>Période :</strong> Du 04/05/2026 au 06/05/2026 (Durée : 450 minutes)</p>
+                    <p><strong>Statut actuel :</strong> <span class="statut revision">● En attente de validation</span></p>
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #E2E8F0;">
+
+                    <p><strong>Technologies utilisées :</strong> PHP, HTML/CSS, MariaDB, Git</p>
+                    <p><strong>Compétences BTS mobilisées :</strong> B1.1 - Gérer le patrimoine informatique, B2.1 - Concevoir et développer une solution applicative</p>
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #E2E8F0;">
+
+                    <p><strong>Difficultés rencontrées :</strong><br>
+                    Gestion des jointures multiples entre les tables STAGE, UTILISATEUR et MISSION.</p>
+
+                    <p style="margin-top: 15px;"><strong>Solutions apportées :</strong><br>
+                    Utilisation d'alias SQL dans la requête préparée PDO et tests sur phpMyAdmin.</p>
+                </div>
+
+                <!-- Formulaire de validation (futur POST en PHP) -->
+                <div class="card">
+                    <h3>Validation tuteur</h3>
+                    <p style="margin-bottom: 15px;">En validant cette mission, elle sera verrouillée et comptabilisée pour l'examen du stagiaire.</p>
+
+                    <form action="#" method="POST">
+                        <button type="submit" class="btn-mission" style="background-color: #166534; color: white;">
+                            ✓ Valider cette mission
+                        </button>
+                    </form>
+                </div>
+
+            </main>
+
+        </div>
+
+    </body>
+</html>

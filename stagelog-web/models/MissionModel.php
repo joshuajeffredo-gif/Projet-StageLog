@@ -84,7 +84,8 @@ function createMission(PDO $pdo, array $data, array $competenceIds, array $techn
         return true;
     } catch (Exception $e) {
         // En cas d'erreur, annule toutes les requêtes exécutées depuis beginTransaction()
-        $pdo->rollBack();
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log($e->getMessage());
         return false;
     }
 }
@@ -140,15 +141,14 @@ function getMissionsByUser(PDO $pdo, array $user): array {
  * @param int $valide Nouvel état de validation (1 = validée, 0 = non validée).
  * @return bool True si la mise à jour a réussi, false sinon.
  */
-function toggleValidationMission(PDO $pdo, int $idMission, int $valide): bool {
-    $sql = "UPDATE mission 
-            SET valide_par_tuteur = :valide, date_modification = NOW() 
-            WHERE id_mission = :id_mission";
-    $stmt = $pdo->prepare($sql);
-    return $stmt->execute([
-        ':valide'     => $valide,
-        ':id_mission' => $idMission
-    ]);
+function toggleValidationMission(PDO $pdo, int $idMission, int $valide, array $user): bool {
+    if (!in_array($user['role'], ['tuteur','enseignant'], true)) return false;
+    $column = $user['role'] === 'tuteur' ? 'id_tuteur' : 'id_enseignant';
+    $stmt = $pdo->prepare("UPDATE mission m JOIN stage s ON m.id_stage = s.id_stage
+        SET m.valide_par_tuteur = :valide, m.date_modification = NOW()
+        WHERE m.id_mission = :id_mission AND s.$column = :id_user");
+    $stmt->execute([':valide'=>$valide, ':id_mission'=>$idMission, ':id_user'=>$user['id']]);
+    return $stmt->rowCount() > 0;
 }
 
 /**
@@ -203,6 +203,10 @@ function updateMission(PDO $pdo, int $idMission, int $idStage, array $data, arra
     try {
         $pdo->beginTransaction();
 
+        $check = $pdo->prepare("SELECT id_mission FROM mission WHERE id_mission = ? AND id_stage = ? AND valide_par_tuteur = 0 FOR UPDATE");
+        $check->execute([$idMission, $idStage]);
+        if (!$check->fetch()) { $pdo->rollBack(); return false; }
+
         // Mise à jour des champs de la mission (uniquement si valide_par_tuteur = 0)
         $sql = "UPDATE mission 
                 SET titre = :titre, date_debut = :date_debut, date_fin = :date_fin, 
@@ -245,7 +249,8 @@ function updateMission(PDO $pdo, int $idMission, int $idStage, array $data, arra
         $pdo->commit();
         return true;
     } catch (Exception $e) {
-        $pdo->rollBack();
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log($e->getMessage());
         return false;
     }
 }
@@ -263,7 +268,7 @@ function deleteMission(PDO $pdo, int $idMission, int $idStage): bool {
         $pdo->beginTransaction();
 
         // Vérifie que la mission appartient bien au stage de l'étudiant et n'est pas validée
-        $check = $pdo->prepare("SELECT id_mission FROM mission WHERE id_mission = :id_mission AND id_stage = :id_stage AND valide_par_tuteur = 0");
+        $check = $pdo->prepare("SELECT id_mission FROM mission WHERE id_mission = :id_mission AND id_stage = :id_stage AND valide_par_tuteur = 0 FOR UPDATE");
         $check->execute([':id_mission' => $idMission, ':id_stage' => $idStage]);
         if (!$check->fetch()) {
             $pdo->rollBack();
@@ -278,7 +283,8 @@ function deleteMission(PDO $pdo, int $idMission, int $idStage): bool {
         $pdo->commit();
         return true;
     } catch (Exception $e) {
-        $pdo->rollBack();
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log($e->getMessage());
         return false;
     }
 }

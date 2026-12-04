@@ -1,27 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier la mission — StageLog</title>
-    <style>
-        body { font-family: sans-serif; margin: 2rem; background: #f8fafc; }
-        form { background: white; padding: 2rem; border-radius: 8px; max-width: 800px; }
-        .group { margin-bottom: 1rem; }
-        label { display: block; font-weight: bold; margin-bottom: 4px; }
-        input[type="text"], input[type="date"], input[type="number"], textarea { width: 100%; padding: 8px; box-sizing: border-box; }
-        .scroll-box { max-height: 180px; overflow-y: auto; border: 1px solid #cbd5e1; padding: 10px; }
-        .scroll-box label { font-weight: normal; }
-    </style>
-</head>
-<body>
-    <h1>Modifier la mission</h1>
+<?php require __DIR__ . '/../layout/header.php'; ?>
+<h1>Modifier la mission</h1>
     <p><a href="index.php?action=missions">← Retour à la liste</a></p>
 
     <?php if (!empty($error)): ?>
-        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
-    <form method="POST" action="index.php?action=mission_edit">
+    <form class="card form-card" method="POST" action="index.php?action=mission_edit">
+<input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
         <input type="hidden" name="id_mission" value="<?= (int)$mission['id_mission'] ?>">
 
         <div class="group">
@@ -42,11 +28,11 @@
         </div>
         <div class="group">
             <label>Difficultés rencontrées</label>
-            <textarea name="difficultes" rows="3"><?= htmlspecialchars($mission['difficultes']) ?></textarea>
+            <textarea name="difficultes" rows="3"><?= htmlspecialchars($mission['difficultes'] ?? '') ?></textarea>
         </div>
         <div class="group">
             <label>Solutions appliquées</label>
-            <textarea name="solutions" rows="3"><?= htmlspecialchars($mission['solutions']) ?></textarea>
+            <textarea name="solutions" rows="3"><?= htmlspecialchars($mission['solutions'] ?? '') ?></textarea>
         </div>
 
         <div class="group">
@@ -75,7 +61,6 @@
             </div>
         </div>
 
-        <button type="submit" style="padding:10px 20px;background:#2563eb;color:white;border:none;border-radius:4px;cursor:pointer;">Enregistrer les modifications</button>
+        <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
     </form>
-</body>
-</html>
+<?php require __DIR__ . '/../layout/footer.php'; ?>

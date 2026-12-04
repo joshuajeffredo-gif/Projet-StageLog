@@ -28,7 +28,7 @@ function handleLogin(PDO $pdo): void {
             if ($user && password_verify($password, $user['mot_de_passe'])) {
                 
                 // Bloque la connexion web si l'utilisateur est un administrateur
-                if ($user['role'] === 'admin') {
+                if (!in_array($user['role'], ['etudiant', 'tuteur', 'enseignant'], true)) {
                     $error = "Accès réservé à l'application bureau StageLog Admin.";
                 } else {
                     // Régénère l'ID de session pour prévenir les attaques par fixation de session
@@ -47,7 +47,7 @@ function handleLogin(PDO $pdo): void {
                     ];
 
                     // Redirige l'utilisateur vers la page des missions après une connexion réussie
-                    header('Location: index.php?action=missions');
+                    header('Location: index.php?action=dashboard');
                     exit;
                 }
             } else {

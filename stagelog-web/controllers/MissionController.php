@@ -73,7 +73,7 @@ function handleCreateMission(PDO $pdo): void {
         ];
 
         // Vérifie que le titre n'est pas vide et tente l'insertion en base (avec les liaisons compétences/technologies)
-        if (!empty($data['titre']) && createMission($pdo, $data, $compIds, $techIds)) {
+        if (!empty($data['id_stage']) && !empty($data['titre']) && $data['duree_minutes'] > 0 && $data['date_debut'] <= $data['date_fin'] && is_array($compIds) && is_array($techIds) && createMission($pdo, $data, $compIds, $techIds)) {
             header('Location: index.php?action=missions&success=created');
             exit;
         } else {
@@ -107,8 +107,8 @@ function handleValidateMission(PDO $pdo): void {
         $valide = (int) ($_POST['valide'] ?? 0) === 1 ? 1 : 0;
 
         // Met à jour le statut de validation en base de données
-        toggleValidationMission($pdo, $idMission, $valide);
-        header('Location: index.php?action=missions&success=validated');
+        $ok = toggleValidationMission($pdo, $idMission, $valide, $_SESSION['user']);
+        header('Location: index.php?action=missions' . ($ok ? '&success=validated' : '&error=denied'));
         exit;
     }
 }
@@ -167,7 +167,7 @@ function handleEditMission(PDO $pdo): void {
         ];
 
         // Met à jour la mission et ses relations en base de données
-        if (!empty($data['titre']) && updateMission($pdo, $idMission, $idStage, $data, $compIds, $techIds)) {
+        if (!empty($data['titre']) && $data['duree_minutes'] > 0 && $data['date_debut'] <= $data['date_fin'] && is_array($compIds) && is_array($techIds) && updateMission($pdo, $idMission, $idStage, $data, $compIds, $techIds)) {
             header('Location: index.php?action=missions&success=updated');
             exit;
         } else {
@@ -194,15 +194,17 @@ function handleDeleteMission(PDO $pdo): void {
         exit('Accès refusé.');
     }
 
-    // La suppression ne s'exécute que via une requête POST (sécurité contre les failles CSRF par lien GET)
+    // La suppression nécessite POST et le jeton CSRF vérifié dans index.php.
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idMission = (int) ($_POST['id_mission'] ?? 0);
         $idStage = (int) $_SESSION['user']['id_stage'];
 
         // Supprime la mission en vérifiant qu'elle appartient bien au stage de l'étudiant
-        deleteMission($pdo, $idMission, $idStage);
+        $ok = deleteMission($pdo, $idMission, $idStage);
+        header('Location: index.php?action=missions' . ($ok ? '&success=deleted' : '&error=locked'));
+        exit;
     }
 
-    header('Location: index.php?action=missions&success=deleted');
+    http_response_code(405);
     exit;
 }

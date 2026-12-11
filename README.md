@@ -152,17 +152,17 @@ La base de données **`stagelog_db`** a été déployée et peuplée sur la VM d
 
 ## <a id="finale"></a>7. Version finale
 
-### Connexion : 
+### - Connexion : 
 ![Visualisation de la page d'accueil](/assets%20markdown/Connexion.png)
 
-### Accueil : 
+### - Accueil : 
 ![Visualisation de la page d'accueil](/assets%20markdown/Accueil.png)
 
-### Mission : 
+### - Mission : 
 ![Visualisation de la page d'accueil](/assets%20markdown/Mission.png)
 
-### Suivi des missions :
+### - Suivi des missions :
 ![Visualisation de la page d'accueil](/assets%20markdown/Suivi.png)
 
-### Compétence : 
+### - Compétence : 
 ![Visualisation de la page d'accueil](/assets%20markdown/Compétence.png)

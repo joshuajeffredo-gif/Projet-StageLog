@@ -151,3 +151,18 @@ La base de données **`stagelog_db`** a été déployée et peuplée sur la VM d
 - **Tables d'association (relations N:N) :** `mobiliser` (154 lignes — liaison entre les missions et les compétences) et `utiliser` (147 lignes — liaison entre les missions et les technologies).
 
 ## <a id="finale"></a>7. Version finale
+
+### Connexion : 
+![Visualisation de la page d'accueil](/assets%20markdown/Connexion.png)
+
+### Accueil : 
+![Visualisation de la page d'accueil](/assets%20markdown/Accueil.png)
+
+### Mission : 
+![Visualisation de la page d'accueil](/assets%20markdown/Mission.png)
+
+### Suivi des missions :
+![Visualisation de la page d'accueil](/assets%20markdown/Suivi.png)
+
+### Compétence : 
+![Visualisation de la page d'accueil](/assets%20markdown/Compétence.png)

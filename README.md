@@ -27,6 +27,7 @@
   - [6.2 Diagramme des cas d'utilisation (UML)](#diagramme-uml)
   - [6.3 Modélisation de la base de données (MCD / MLD)](#schema-bdd)
   - [6.4 Implémentation physique de la base de données](#implementation-bdd)
+- [7. Version finale](#finale)
 
 ---
 
@@ -148,3 +149,20 @@ La base de données **`stagelog_db`** a été déployée et peuplée sur la VM d
 
 - **Tables principales (entités) :** `utilisateur` (103 lignes), `entreprise` (102 lignes), `stage` (101 lignes), `mission` (102 lignes), `competence` (104 lignes) et `technologie` (104 lignes).
 - **Tables d'association (relations N:N) :** `mobiliser` (154 lignes — liaison entre les missions et les compétences) et `utiliser` (147 lignes — liaison entre les missions et les technologies).
+
+## <a id="finale"></a>7. Version finale
+
+### - Connexion : 
+![Visualisation de la page d'accueil](/assets%20markdown/Connexion.png)
+
+### - Accueil : 
+![Visualisation de la page d'accueil](/assets%20markdown/Accueil.png)
+
+### - Mission : 
+![Visualisation de la page d'accueil](/assets%20markdown/Mission.png)
+
+### - Suivi des missions :
+![Visualisation de la page d'accueil](/assets%20markdown/Suivi.png)
+
+### - Compétence : 
+![Visualisation de la page d'accueil](/assets%20markdown/Compétence.png)

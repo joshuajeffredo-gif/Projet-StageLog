@@ -26,6 +26,9 @@ $action = $_GET['action'] ?? 'dashboard';
     <?php if ($user['role'] !== 'etudiant'): ?>
     <a class="<?= $action === 'stagiaires' ? 'active' : '' ?>" href="index.php?action=stagiaires">Mes stagiaires</a>
     <?php endif; ?>
+    <?php if ($user['role'] === 'admin'): ?>
+    <a class="<?= $action === 'admin_users' ? 'active' : '' ?>" href="index.php?action=admin_users">Administration</a>
+    <?php endif; ?>
     <form method="post" action="index.php?action=logout">
         <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
         <button class="btn" type="submit">Déconnexion</button>

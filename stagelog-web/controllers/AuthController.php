@@ -26,23 +26,24 @@ function handleLogin(PDO $pdo): void {
 
             // Vérifie si l'utilisateur existe et si le mot de passe correspond au hash stocké
             if ($user && password_verify($password, $user['mot_de_passe'])) {
-                
-                // Bloque la connexion web si l'utilisateur est un administrateur
-                if (!in_array($user['role'], ['etudiant', 'tuteur', 'enseignant'], true)) {
-                    $error = "Accès réservé à l'application bureau StageLog Admin.";
+
+                // Vérifie que le rôle est autorisé sur l'interface web
+                $allowedRoles = ['etudiant', 'tuteur', 'enseignant', 'admin'];
+                if (!in_array($user['role'], $allowedRoles, true)) {
+                    $error = "Accès non autorisé.";
                 } else {
                     // Régénère l'ID de session pour prévenir les attaques par fixation de session
                     session_regenerate_id(true);
-                    
+
                     // Enregistre les informations essentielles de l'utilisateur en session
                     $_SESSION['user'] = [
                         'id'       => (int) $user['id_utilisateur'],
                         'nom'      => $user['nom'],
                         'prenom'   => $user['prenom'],
-                        'role'     => $user['role'], // 'etudiant', 'tuteur' ou 'enseignant'
+                        'role'     => $user['role'], // 'etudiant', 'tuteur', 'enseignant' ou 'admin'
                         // Si l'utilisateur est un étudiant, on récupère l'ID de son stage associé
-                        'id_stage' => ($user['role'] === 'etudiant') 
-                            ? getStageIdByEtudiant($pdo, (int) $user['id_utilisateur']) 
+                        'id_stage' => ($user['role'] === 'etudiant')
+                            ? getStageIdByEtudiant($pdo, (int) $user['id_utilisateur'])
                             : null
                     ];
 

@@ -15,6 +15,7 @@ require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/MissionController.php';
 require_once __DIR__ . '/../controllers/DashboardController.php';
+require_once __DIR__ . '/../controllers/AdminController.php';
 
 // Récupère l'action demandée dans l'URL (?action=...), ou 'login' par défaut
 $action = $_GET['action'] ?? 'login';
@@ -43,6 +44,17 @@ switch ($action) {
     case 'missions':
         // Affiche la liste des missions
         handleListMissions($pdo);
+        break;
+
+    // Actions Administration
+    case 'admin_users':
+        handleAdminUsers($pdo);
+        break;
+    case 'user_update':
+        handleUserUpdate($pdo);
+        break;
+    case 'user_delete':
+        handleUserDelete($pdo);
         break;
 
     case 'mission_create':
